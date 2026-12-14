@@ -1,0 +1,57 @@
+{
+  "paper": "Coarse-to-Fine 3D Human Motion Retrieval from Video Using Pose Matching and Temporal Alignment",
+  "paper_locations": [
+    "Table 3, p. 13",
+    "Figure 1, p. 13",
+    "Table 5, p. 15"
+  ],
+  "retained_result": "final_model_confirmation_20260914_v1/11_evaluation.json",
+  "retained_result_sha256": "5077811c5e25aa58a5dd43894cefb4a706026486b66677936a7d3768731c6a81",
+  "retained_run_label": "keyframe_ann_tensor_dtw_test_20260901_v1",
+  "run_label_note": "Historical evaluator label predates the confirmation split. Query order and input hashes match the confirmation preregistration and freeze.",
+  "command_as_recorded": "experiments/keyframe_ann_dtw/run_experiment.py --mode test --preregistration results/final_model_confirmation_20260914_v1/08_evaluator_preregistration.json --freeze results/final_model_confirmation_20260914_v1/09_model_freeze.json --scores-output results/final_model_confirmation_20260914_v1/10_scores.npz --output results/final_model_confirmation_20260914_v1/11_evaluation.json --device cuda",
+  "command_working_directory": "Original research checkout; the archived runner and evaluation inputs are separate from this repository.",
+  "source_hashes": {
+    "pipeline": "86df29eb0ea2805dadf0851818a00e1dee7585b792e5b3c756253f3ed71069af",
+    "runner": "3bff9d4cf7c33afbcf70ca5a9fca3f7d77b61bd80f658ca802431c63c8cd4097",
+    "preregistration": "ee326350af88f6d7672734bf2fd76e8cebdc8b7c95c211c30707d5e8bccba2b2"
+  },
+  "protocol": {
+    "query_count": 57,
+    "gallery_count": 668,
+    "positive": "Original non-mirrored motion corresponding to each independently reconstructed query video",
+    "split": "Confirmation subset of HumanML3D validation mappings",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Ti"
+  },
+  "results": {
+    "VMR-TMR-256D-global-cosine": {
+      "R@1": 0.8771929824561403,
+      "R@5": 0.9473684210526315,
+      "R@10": 0.9824561403508771,
+      "MRR": 0.9049916457811196,
+      "MeanRank": 2.0526315789473686
+    },
+    "uniform-IVF-C100-raw-TensorDTW": {
+      "R@1": 0.9649122807017544,
+      "R@5": 0.9824561403508771,
+      "R@10": 1.0,
+      "MRR": 0.9736842105263158,
+      "MeanRank": 1.1228070175438596
+    }
+  },
+  "coarse_stage": {
+    "mean_token_recall_at_20": 0.9997076023391813,
+    "minimum_ann_pool_size_before_fallback": 118,
+    "minimum_ivf_pool_size": 118,
+    "fallback_query_count": 0,
+    "candidate_counts": {
+      "100": {
+        "positive_recall": 1.0,
+        "mean_exact_top_overlap": 0.9984210526315789,
+        "exact_fallback_needed_query_count": 0
+      }
+    }
+  },
+  "representation_note": "Recorded RAW implementation computes frame differences before interpolation of the normalized position and difference vector."
+}

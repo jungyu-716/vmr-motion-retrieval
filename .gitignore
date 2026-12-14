@@ -1,0 +1,51 @@
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Locally restored runtime data and pretrained weights
+/assets/
+/data/
+/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.pkl
+*.pickle
+
+# Generated experiment and presentation material
+/output/
+/results/
+/logs/
+/tmp/
+*.mp4
+*.avi
+*.mov
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.pdf
+*.hwp
+*.hwpx
+*.zip
+*.7z
+*.partial
+
+# Local credentials and editor state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

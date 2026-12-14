@@ -1,0 +1,41 @@
+{
+  "release_id": "vmr_submission_u6_20261027",
+  "model_id": "VMR-U6-ANN100-Raw64-TensorDTW",
+  "decision": "selected_and_frozen",
+  "fixed_method": {
+    "representation": "canonicalized body-only 22-joint raw positions plus first-order velocity",
+    "selector": "six uniformly spaced frames",
+    "candidate_generation": "deterministic spherical IVF-Flat over raw-joint frame tokens",
+    "IVF_clusters": 64,
+    "IVF_probes": 16,
+    "IVF_iterations": 15,
+    "IVF_token_hits": 512,
+    "candidate_count": 100,
+    "sequence_length": 64,
+    "matcher": "cosine-cost path-normalized Tensor-DTW",
+    "DTW_band_fraction": 0.15,
+    "seed": 20260901,
+    "trained_parameters": "none in the selected retrieval model; IVF centroids are deterministic index state, not supervised model weights"
+  },
+  "claim_scope": "video-to-motion exact-instance retrieval for body-only 22-joint sequences",
+  "deployment": {
+    "assets": {
+      "ann_index": {
+        "path": "assets/gallery/ann_index.npz",
+        "sha256": "d32c6a8296841f882295bf47b33809c52bb6643ffbf7fb39b7def9056e426a71"
+      },
+      "gallery_sequences": {
+        "path": "assets/gallery/gallery_sequences.npy",
+        "sha256": "6bb007d7178aba070d91f314969f746db58ca9da526da70735e4c73e76ac1ff6"
+      },
+      "gallery_manifest": {
+        "path": "assets/gallery/gallery_manifest.json",
+        "sha256": "0eac53e9d1784f00dde2b5e29834c80195ab17bb3c6d25746ca0d3a796989948"
+      }
+    }
+  },
+  "packaging": {
+    "original_release_sha256": "439a2236bad5d7694af86dc1ea63a7b26a5254a7e32500cf72cf9d355c024d9b",
+    "changes": "asset paths and gallery source paths only; retrieval recurrence unchanged"
+  }
+}

@@ -1,0 +1,6 @@
+# Optional FK conversion, database utilities, and plotting.
+-r requirements.txt
+smplx==0.1.28
+einops==0.6.1
+matplotlib==3.10.9
+opencv-python==4.11.0.86

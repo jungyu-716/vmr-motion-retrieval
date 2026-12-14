@@ -1,0 +1,26 @@
+{
+  "release_id": "vmr_submission_d20_20261027",
+  "model_id": "VMR-D20-EventRouter-v2",
+  "decision": "selected_and_frozen_guarded_final",
+  "fixed_method": {
+    "default_head": "VMR-U6-ANN100-Raw64-TensorDTW",
+    "routing_features": "bottleneck salient temporal span and adaptive reconstruction residual; no labels, captions or query names",
+    "local_event_head": "four interior bottleneck-salient positions with full-gallery directed position coverage",
+    "adaptive_event_head": "6..24 dynamics/root salient keys with event_root_strong component distance",
+    "event_gate": "event head only when route is non-full and retained full64 Top1 DTW distance is at least 0.02",
+    "full_top1_distance_threshold": 0.02,
+    "legacy_margin_threshold": 0.005,
+    "trained_parameters": "none; 0.02 threshold selected on the retained 24-query development split"
+  },
+  "claim_scope": "guarded body-only video-to-motion exact-instance deployment plus exposed five-video qualitative regression",
+  "deployment": {
+    "base_release": {
+      "path": "releases/u6/manifest.json",
+      "sha256": "2ae3ad06fa42803de67a792a4aba99038b221659bb13dea73186b1c6dcebc73e"
+    }
+  },
+  "packaging": {
+    "original_release_sha256": "51d80409bff9d3ca8769f2223b8f992b87aeca57a2739e7c5ca01190b1088460",
+    "changes": "runtime modules relocated; portable paths; device forwarded; routing thresholds unchanged"
+  }
+}
